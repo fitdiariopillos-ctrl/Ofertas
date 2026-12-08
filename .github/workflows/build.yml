@@ -17,13 +17,8 @@ jobs:
       - name: Compilar
         env:
           KS_PASS: ${{ secrets.KS_PASS }}
-        run: |
-          if [ -f ofertas.p12 ] && [ -n "$KS_PASS" ]; then
-            gradle assembleRelease -PvCode=${{ github.run_number }}
-          else
-            gradle assembleDebug -PvCode=${{ github.run_number }}
-          fi
+        run: gradle assembleRelease -PvCode=${{ github.run_number }}
       - uses: actions/upload-artifact@v4
         with:
           name: Ofertas-apk
-          path: app/build/outputs/apk/**/*.apk
+          path: app/build/outputs/apk/release/*.apk
